@@ -1,0 +1,86 @@
+﻿<Window x:Class="SmartHomeAssistant.Viewss.AddScheduleDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление задачи" 
+        Height="450" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Добавление задачи в расписание" 
+                   FontSize="16" 
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Название задачи:" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1" Text="{Binding TaskName, UpdateSourceTrigger=PropertyChanged}"
+                     Style="{StaticResource ModernTextBox}"/>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Время:" VerticalAlignment="Center"/>
+
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Дни недели:" VerticalAlignment="Center"/>
+            <StackPanel Grid.Column="1">
+                <CheckBox Content="Понедельник" IsChecked="{Binding IsMonday}" Margin="0,2"/>
+                <CheckBox Content="Вторник" IsChecked="{Binding IsTuesday}" Margin="0,2"/>
+                <CheckBox Content="Среда" IsChecked="{Binding IsWednesday}" Margin="0,2"/>
+                <CheckBox Content="Четверг" IsChecked="{Binding IsThursday}" Margin="0,2"/>
+                <CheckBox Content="Пятница" IsChecked="{Binding IsFriday}" Margin="0,2"/>
+                <CheckBox Content="Суббота" IsChecked="{Binding IsSaturday}" Margin="0,2"/>
+                <CheckBox Content="Воскресенье" IsChecked="{Binding IsSunday}" Margin="0,2"/>
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="4" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="Действие:" VerticalAlignment="Center"/>
+            <TextBox Grid.Column="1" Text="{Binding DeviceAction, UpdateSourceTrigger=PropertyChanged}"
+                     Style="{StaticResource ModernTextBox}"/>
+        </Grid>
+
+        <TextBlock Grid.Row="5" Text="Пример: 'включить свет', 'выключить телевизор'" 
+                   Foreground="#666666" FontSize="11"
+                   Margin="0,0,0,20"/>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Отмена" 
+                    Click="CancelButton_Click"
+                    Style="{StaticResource ModernButton}"
+                    Background="#6C757D"/>
+            <Button Content="Добавить" 
+                    Click="AddButton_Click"
+                    Style="{StaticResource SuccessButton}"
+                    Margin="10,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
